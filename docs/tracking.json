@@ -96,7 +96,7 @@
       "status": "done",
       "pasta": "docs/F04-api-de-parceiros",
       "branch": "feat/F04-api-de-parceiros",
-      "pr": null,
+      "pr": "https://github.com/agneto/catraca/pull/5",
       "ultimaAvaliacao": "docs/F04-api-de-parceiros/avaliacoes/2026-12-23-1.md"
     },
     {
@@ -111,7 +111,7 @@
       "status": "done",
       "pasta": "docs/F05-check-in-e-painel",
       "branch": "feat/F05-check-in-e-painel",
-      "pr": null,
+      "pr": "https://github.com/agneto/catraca/pull/4",
       "ultimaAvaliacao": "docs/F05-check-in-e-painel/avaliacoes/2026-12-23-1.md"
     },
     {
@@ -124,11 +124,11 @@
         "F04",
         "F05"
       ],
-      "status": "pending",
+      "status": "done",
       "pasta": "docs/F06-cancelamento-de-evento",
-      "branch": null,
+      "branch": "feat/F06-cancelamento-de-evento",
       "pr": null,
-      "ultimaAvaliacao": null
+      "ultimaAvaliacao": "docs/F06-cancelamento-de-evento/avaliacoes/2026-12-23-1.md"
     }
   ]
 }
