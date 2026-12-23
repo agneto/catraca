@@ -108,11 +108,11 @@
         "F02",
         "F03"
       ],
-      "status": "pending",
+      "status": "done",
       "pasta": "docs/F05-check-in-e-painel",
-      "branch": null,
+      "branch": "feat/F05-check-in-e-painel",
       "pr": null,
-      "ultimaAvaliacao": null
+      "ultimaAvaliacao": "docs/F05-check-in-e-painel/avaliacoes/2026-12-23-1.md"
     },
     {
       "id": "F06",
