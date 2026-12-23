@@ -52,11 +52,11 @@
       "nome": "Contas e acesso",
       "wave": 1,
       "dependeDe": [],
-      "status": "implemented",
+      "status": "done",
       "pasta": "docs/F01-contas-e-acesso",
       "branch": "feat/F01-contas-e-acesso",
       "pr": null,
-      "ultimaAvaliacao": null
+      "ultimaAvaliacao": "docs/F01-contas-e-acesso/avaliacoes/2026-12-23-1.md"
     },
     {
       "id": "F02",
