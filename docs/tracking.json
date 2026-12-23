@@ -127,7 +127,7 @@
       "status": "done",
       "pasta": "docs/F06-cancelamento-de-evento",
       "branch": "feat/F06-cancelamento-de-evento",
-      "pr": null,
+      "pr": "https://github.com/agneto/catraca/pull/6",
       "ultimaAvaliacao": "docs/F06-cancelamento-de-evento/avaliacoes/2026-12-23-1.md"
     }
   ]

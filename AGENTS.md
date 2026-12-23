@@ -11,6 +11,7 @@ qualquer feature. Este arquivo diz como trabalhar no repositório.
 | Subir o produto | `./scripts/up.sh` | build, banco, migrações e seed; termina quando `/health` responde |
 | Derrubar | `./scripts/down.sh` | para tudo que a subida iniciou; os dados ficam no volume (`--volumes` apaga) |
 | Rodar os gates | `./scripts/gates.sh` | arquitetura, typecheck, build e testes, num banco descartável |
+| Rodar o fluxo do avaliador | `./scripts/fluxo-do-avaliador.sh` | passos 2 a 16 do enunciado contra o produto no ar (`--harness` inclui o 17); use depois de cada merge na `main` |
 
 - **Endereços:** produto e API de parceiros em `http://localhost:3000`. Credenciais da seed e chave de parceiro: `README.md`, seção Credenciais.
 - **Numa worktree:** os gates já se isolam sozinhos, cada checkout num projeto Docker próprio. Para subir o produto ao lado de outro checkout, mude a porta e o nome do projeto: `CATRACA_PORT=3101 COMPOSE_PROJECT_NAME=catraca-f04 ./scripts/up.sh`.
@@ -92,6 +93,6 @@ convenções que valem para todo o código:
 | Estado do projeto | `docs/tracking.json` |
 | Spec, plano e contrato de cada feature | `docs/<ID>-<nome>/spec.md`, `plan.md`, `contract.md` |
 | Relatórios de avaliação | `docs/<ID>-<nome>/avaliacoes/` |
-| Scripts do harness | `scripts/up.sh`, `scripts/down.sh`, `scripts/gates.sh`, `scripts/check-architecture.mjs` |
+| Scripts do harness | `scripts/up.sh`, `scripts/down.sh`, `scripts/gates.sh`, `scripts/check-architecture.mjs`, `scripts/fluxo-do-avaliador.sh` |
 | Ambiente | `compose.yaml` (produto), `compose.gates.yaml` (gates), `Dockerfile` |
 | Instruções para outras ferramentas | `CLAUDE.md` aponta para este arquivo |
