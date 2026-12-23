@@ -24,7 +24,8 @@ contrato. Por isso R05, R06 e R07 valem igualmente para os dois canais.
   - P02.1 (`Evento`) e P02.3 (`listarEventosAVenda()`);
   - P03.1 (`buscarIngresso()`, `StatusDoIngresso`);
   - P03.2 (`comprarIngresso()`);
-  - P03.3 (`vagasDosEventos()`).
+  - P03.3 (`vagasDosEventos()`);
+  - P03.5 (`GatewaySimulado`, só repassado a P03.2 pelo ponto de composição).
 - **Provides:**
   - P04.1: as três rotas, em `src/parceiros/rotas.ts` (`registrarApiDeParceiros()`);
   - P04.2: a autenticação por `X-Api-Key`, em `src/parceiros/autenticacao.ts`.
@@ -59,8 +60,9 @@ graph LR
 | Onde fica a regra de compra | só em P03.2; a API traduz motivos para códigos HTTP | lógica própria da API | um único caminho para R07 nos dois canais |
 | Autenticação | hook `onRequest` no prefixo `/api/partner`, antes de qualquer parse | checar em cada rota | rota nova sob o prefixo já nasce protegida |
 | Comparação da chave | `timingSafeEqual` sobre o hash SHA-256 dos dois lados | `===` | nada a perder; evita vazar a chave por tempo |
-| Corpo inválido | JSON malformado, corpo ausente, campo faltando, tipo errado, e-mail mal formado ou cartão sem 16 dígitos → `422 invalid_request` | o `400` padrão do Fastify | o contrato do brief manda `422`; o tratamento de erro do prefixo converte |
+| Corpo inválido | JSON malformado, corpo ausente, content-type diferente de `application/json`, campo faltando, tipo errado, e-mail mal formado ou cartão sem 16 dígitos → `422 invalid_request` | o `400` padrão do Fastify | o contrato do brief manda `422`; o tratamento de erro do prefixo converte |
 | Ordem dos erros | chave → corpo → evento → vaga, exatamente como o brief | — | um corpo inválido para evento inexistente responde `422`, não `404` |
+| Fora do contrato | rota inexistente sob `/api/partner`: chave primeiro (`401`), depois `404 {"error":"not_found"}`; falha inesperada: `500 {"error":"internal_error"}` | o padrão do Fastify | nenhuma resposta da API sai fora do formato `{"error": ...}` |
 | `startsAt` | ISO 8601 com o fuso de São Paulo (`2026-12-05T21:00:00-03:00`) | UTC com `Z` | igual ao exemplo do brief |
 
 ## 4. Componentes
