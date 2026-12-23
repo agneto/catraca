@@ -9,6 +9,9 @@ import { registrarSessao } from "./contas/sessao.js";
 import { ExtensoesDeEventos } from "./eventos/extensoes.js";
 import { registrarRotasDeEventos } from "./eventos/rotas.js";
 import type { Db } from "./shared/db.js";
+import { GatewaySimulado } from "./vendas/gateway.js";
+import { registrarRotasDeVendas } from "./vendas/rotas.js";
+import { registrarRegraDeLotacao } from "./vendas/vagas.js";
 
 export interface Deps {
   db: Db;
@@ -16,6 +19,13 @@ export interface Deps {
   /** Pontos de extensão de F02. Os testes podem passar os seus; senão, o app cria. */
   extensoesDeEventos?: ExtensoesDeEventos;
   agora?: () => Date;
+  /** Gateway de pagamento (F03). Quem liga o laço de entrega é o server.ts ou o teste. */
+  gateway?: GatewaySimulado;
+}
+
+/** Gateway simulado no modo padrão do brief (escala 1). */
+export function criarGatewayPadrao(db: Db, escala = 1): GatewaySimulado {
+  return new GatewaySimulado(db, { escala, intervaloMs: 100 });
 }
 
 export async function criarApp(deps: Deps): Promise<FastifyInstance> {
@@ -33,12 +43,16 @@ export async function criarApp(deps: Deps): Promise<FastifyInstance> {
   registrarProtecaoDaAreaDoOrganizador(app);
   registrarRotasDeContas(app, deps.db, {
     cookieSeguro: deps.cookieSeguro ?? false,
-    paginasProvisorias: { inicio: true, organizador: false },
+    paginasProvisorias: { inicio: false, organizador: false },
   });
 
   // F02: área do organizador, página de gestão e pontos de extensão.
   const extensoes = deps.extensoesDeEventos ?? new ExtensoesDeEventos();
   registrarRotasDeEventos(app, { db: deps.db, extensoes, ...(deps.agora ? { agora: deps.agora } : {}) });
+
+  // F03: vitrine, compra, "Meus ingressos" e a regra de lotação (R03) no ponto P02.4.
+  registrarRegraDeLotacao(extensoes);
+  registrarRotasDeVendas(app, { db: deps.db, gateway: deps.gateway ?? criarGatewayPadrao(deps.db) });
 
   return app;
 }
