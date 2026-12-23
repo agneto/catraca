@@ -93,11 +93,11 @@
         "F02",
         "F03"
       ],
-      "status": "implemented",
+      "status": "done",
       "pasta": "docs/F04-api-de-parceiros",
       "branch": "feat/F04-api-de-parceiros",
       "pr": null,
-      "ultimaAvaliacao": null
+      "ultimaAvaliacao": "docs/F04-api-de-parceiros/avaliacoes/2026-12-23-1.md"
     },
     {
       "id": "F05",
