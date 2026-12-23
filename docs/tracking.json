@@ -93,9 +93,9 @@
         "F02",
         "F03"
       ],
-      "status": "pending",
+      "status": "implemented",
       "pasta": "docs/F04-api-de-parceiros",
-      "branch": null,
+      "branch": "feat/F04-api-de-parceiros",
       "pr": null,
       "ultimaAvaliacao": null
     },
