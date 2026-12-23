@@ -3,6 +3,7 @@
 import cookie from "@fastify/cookie";
 import formbody from "@fastify/formbody";
 import Fastify, { type FastifyInstance } from "fastify";
+import { registrarCancelamento } from "./cancelamento/rotas.js";
 import { registrarProtecaoDaAreaDoOrganizador } from "./contas/protecao.js";
 import { registrarRotasDeContas } from "./contas/rotas.js";
 import { registrarSessao } from "./contas/sessao.js";
@@ -64,6 +65,9 @@ export async function criarApp(deps: Deps): Promise<FastifyInstance> {
 
   // F05 (wave 4): painel e check-in na página de gestão.
   registrarPortaria(app, { db: deps.db, extensoes });
+
+  // F06: cancelamento do evento (seção da página de gestão e a ação).
+  registrarCancelamento(app, { db: deps.db, extensoes });
 
   return app;
 }
