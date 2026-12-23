@@ -65,11 +65,11 @@
       "dependeDe": [
         "F01"
       ],
-      "status": "implemented",
+      "status": "done",
       "pasta": "docs/F02-eventos-do-organizador",
       "branch": "feat/F02-eventos-do-organizador",
       "pr": null,
-      "ultimaAvaliacao": null
+      "ultimaAvaliacao": "docs/F02-eventos-do-organizador/avaliacoes/2026-12-23-1.md"
     },
     {
       "id": "F03",
