@@ -23,6 +23,16 @@ para rodar o produto: tudo roda em container.
 - **Produto (`$WEB`):** http://localhost:3000
 - **API de parceiros (`$API`):** http://localhost:3000
 
+## Credenciais
+
+Criadas pela seed a cada subida (idempotente):
+
+| Conta | E-mail | Senha |
+|---|---|---|
+| Organizador A | `organizadora.a@catraca.dev` | `catraca-org-a` |
+| Organizador B | `organizador.b@catraca.dev` | `catraca-org-b` |
+| Participante | `participante@catraca.dev` | `catraca-participante` |
+
 ## Mapa dos artefatos
 
 | Artefato | Onde |
