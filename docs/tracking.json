@@ -1,0 +1,134 @@
+{
+  "projeto": "Catraca",
+  "prd": "docs/PRD.md",
+  "atualizadoEm": "2026-12-23",
+  "legendaStatus": {
+    "pending": "ainda não começou",
+    "in_progress": "spec, plano, contrato ou implementação em andamento",
+    "implemented": "implementada, gates verdes; aguardando avaliação independente aprovada",
+    "done": "o relatório de avaliação mais recente aprova todos os itens do contrato"
+  },
+  "waves": [
+    {
+      "wave": 1,
+      "features": [
+        "F01"
+      ],
+      "modo": "sequencial"
+    },
+    {
+      "wave": 2,
+      "features": [
+        "F02"
+      ],
+      "modo": "sequencial"
+    },
+    {
+      "wave": 3,
+      "features": [
+        "F03"
+      ],
+      "modo": "sequencial"
+    },
+    {
+      "wave": 4,
+      "features": [
+        "F04",
+        "F05"
+      ],
+      "modo": "paralelo"
+    },
+    {
+      "wave": 5,
+      "features": [
+        "F06"
+      ],
+      "modo": "sequencial"
+    }
+  ],
+  "features": [
+    {
+      "id": "F01",
+      "nome": "Contas e acesso",
+      "wave": 1,
+      "dependeDe": [],
+      "status": "pending",
+      "pasta": "docs/F01-contas-e-acesso",
+      "branch": null,
+      "pr": null,
+      "ultimaAvaliacao": null
+    },
+    {
+      "id": "F02",
+      "nome": "Eventos do organizador",
+      "wave": 2,
+      "dependeDe": [
+        "F01"
+      ],
+      "status": "pending",
+      "pasta": "docs/F02-eventos-do-organizador",
+      "branch": null,
+      "pr": null,
+      "ultimaAvaliacao": null
+    },
+    {
+      "id": "F03",
+      "nome": "Vitrine, compra e gateway de pagamento",
+      "wave": 3,
+      "dependeDe": [
+        "F01",
+        "F02"
+      ],
+      "status": "pending",
+      "pasta": "docs/F03-vitrine-compra-e-gateway-de-pagamento",
+      "branch": null,
+      "pr": null,
+      "ultimaAvaliacao": null
+    },
+    {
+      "id": "F04",
+      "nome": "API de parceiros",
+      "wave": 4,
+      "dependeDe": [
+        "F02",
+        "F03"
+      ],
+      "status": "pending",
+      "pasta": "docs/F04-api-de-parceiros",
+      "branch": null,
+      "pr": null,
+      "ultimaAvaliacao": null
+    },
+    {
+      "id": "F05",
+      "nome": "Check-in e painel",
+      "wave": 4,
+      "dependeDe": [
+        "F01",
+        "F02",
+        "F03"
+      ],
+      "status": "pending",
+      "pasta": "docs/F05-check-in-e-painel",
+      "branch": null,
+      "pr": null,
+      "ultimaAvaliacao": null
+    },
+    {
+      "id": "F06",
+      "nome": "Cancelamento de evento",
+      "wave": 5,
+      "dependeDe": [
+        "F02",
+        "F03",
+        "F04",
+        "F05"
+      ],
+      "status": "pending",
+      "pasta": "docs/F06-cancelamento-de-evento",
+      "branch": null,
+      "pr": null,
+      "ultimaAvaliacao": null
+    }
+  ]
+}
