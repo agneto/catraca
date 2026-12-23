@@ -79,11 +79,11 @@
         "F01",
         "F02"
       ],
-      "status": "implemented",
+      "status": "done",
       "pasta": "docs/F03-vitrine-compra-e-gateway-de-pagamento",
       "branch": "feat/F03-vitrine-compra-e-gateway-de-pagamento",
       "pr": null,
-      "ultimaAvaliacao": null
+      "ultimaAvaliacao": "docs/F03-vitrine-compra-e-gateway-de-pagamento/avaliacoes/2026-12-23-1.md"
     },
     {
       "id": "F04",
