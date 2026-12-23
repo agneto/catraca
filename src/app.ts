@@ -6,11 +6,16 @@ import Fastify, { type FastifyInstance } from "fastify";
 import { registrarProtecaoDaAreaDoOrganizador } from "./contas/protecao.js";
 import { registrarRotasDeContas } from "./contas/rotas.js";
 import { registrarSessao } from "./contas/sessao.js";
+import { ExtensoesDeEventos } from "./eventos/extensoes.js";
+import { registrarRotasDeEventos } from "./eventos/rotas.js";
 import type { Db } from "./shared/db.js";
 
 export interface Deps {
   db: Db;
   cookieSeguro?: boolean;
+  /** Pontos de extensão de F02. Os testes podem passar os seus; senão, o app cria. */
+  extensoesDeEventos?: ExtensoesDeEventos;
+  agora?: () => Date;
 }
 
 export async function criarApp(deps: Deps): Promise<FastifyInstance> {
@@ -28,8 +33,12 @@ export async function criarApp(deps: Deps): Promise<FastifyInstance> {
   registrarProtecaoDaAreaDoOrganizador(app);
   registrarRotasDeContas(app, deps.db, {
     cookieSeguro: deps.cookieSeguro ?? false,
-    paginasProvisorias: { inicio: true, organizador: true },
+    paginasProvisorias: { inicio: true, organizador: false },
   });
+
+  // F02: área do organizador, página de gestão e pontos de extensão.
+  const extensoes = deps.extensoesDeEventos ?? new ExtensoesDeEventos();
+  registrarRotasDeEventos(app, { db: deps.db, extensoes, ...(deps.agora ? { agora: deps.agora } : {}) });
 
   return app;
 }

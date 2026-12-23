@@ -55,7 +55,7 @@
       "status": "done",
       "pasta": "docs/F01-contas-e-acesso",
       "branch": "feat/F01-contas-e-acesso",
-      "pr": null,
+      "pr": "https://github.com/agneto/catraca/pull/1",
       "ultimaAvaliacao": "docs/F01-contas-e-acesso/avaliacoes/2026-12-23-1.md"
     },
     {
@@ -65,11 +65,11 @@
       "dependeDe": [
         "F01"
       ],
-      "status": "pending",
+      "status": "done",
       "pasta": "docs/F02-eventos-do-organizador",
-      "branch": null,
+      "branch": "feat/F02-eventos-do-organizador",
       "pr": null,
-      "ultimaAvaliacao": null
+      "ultimaAvaliacao": "docs/F02-eventos-do-organizador/avaliacoes/2026-12-23-1.md"
     },
     {
       "id": "F03",
