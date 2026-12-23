@@ -124,11 +124,11 @@
         "F04",
         "F05"
       ],
-      "status": "implemented",
+      "status": "done",
       "pasta": "docs/F06-cancelamento-de-evento",
       "branch": "feat/F06-cancelamento-de-evento",
       "pr": null,
-      "ultimaAvaliacao": null
+      "ultimaAvaliacao": "docs/F06-cancelamento-de-evento/avaliacoes/2026-12-23-1.md"
     }
   ]
 }
