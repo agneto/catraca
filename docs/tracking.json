@@ -108,9 +108,9 @@
         "F02",
         "F03"
       ],
-      "status": "pending",
+      "status": "implemented",
       "pasta": "docs/F05-check-in-e-painel",
-      "branch": null,
+      "branch": "feat/F05-check-in-e-painel",
       "pr": null,
       "ultimaAvaliacao": null
     },
