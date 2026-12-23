@@ -68,7 +68,7 @@
       "status": "done",
       "pasta": "docs/F02-eventos-do-organizador",
       "branch": "feat/F02-eventos-do-organizador",
-      "pr": null,
+      "pr": "https://github.com/agneto/catraca/pull/2",
       "ultimaAvaliacao": "docs/F02-eventos-do-organizador/avaliacoes/2026-12-23-1.md"
     },
     {
@@ -79,9 +79,9 @@
         "F01",
         "F02"
       ],
-      "status": "pending",
+      "status": "implemented",
       "pasta": "docs/F03-vitrine-compra-e-gateway-de-pagamento",
-      "branch": null,
+      "branch": "feat/F03-vitrine-compra-e-gateway-de-pagamento",
       "pr": null,
       "ultimaAvaliacao": null
     },
