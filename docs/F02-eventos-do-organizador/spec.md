@@ -30,7 +30,7 @@ e para que a regra de lotação (R03) seja validada dentro da mesma transação 
   - P01.3 (`pagina()`).
 - **Provides:**
   - P02.1: tipo `Evento` e `StatusDoEvento` em `src/eventos/tipos.ts`;
-  - P02.2: `responderPaginaDeGestao()` e `ExtensoesDeEventos.adicionarSecao()`;
+  - P02.2: `responderPaginaDeGestao()` e `ExtensoesDeEventos.adicionarSecao()`; para as ações das seções (check-in, cancelamento), `buscarEventoDoOrganizador()` e `responderEventoNaoEncontrado()`, que garantem o 404 sem dados para quem não é o dono;
   - P02.3: `estaAVenda()`, `listarEventosAVenda()` e `buscarEvento()`;
   - P02.4: `ExtensoesDeEventos.adicionarValidadorDeLotacao()` e `travarEvento()`.
 - **Fora:** despublicar e excluir evento (PRD seção 7).

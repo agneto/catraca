@@ -48,7 +48,7 @@ describe("F01 proteção por papel", () => {
 
   describe("exigirParticipante", () => {
     it("deixa o participante passar e barra organizador e visitante", async () => {
-      const app = await criarApp({ db: amb.db });
+      const app = await criarApp({ db: amb.db, chaveDoParceiro: "x" });
       app.get("/so-participante", { preHandler: exigirParticipante }, async () => "ok");
       const participante = await logado(app, SEED.participante);
       expect((await participante.get("/so-participante")).body).toBe("ok");

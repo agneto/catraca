@@ -7,6 +7,8 @@ export interface Config {
   cookieSeguro: boolean;
   /** Multiplica o atraso do gateway simulado. 1 no modo padrão; só os testes usam menos. */
   escalaDoGateway: number;
+  /** Chave da API de parceiros (cabeçalho X-Api-Key). */
+  chaveDoParceiro: string;
 }
 
 function obrigatoria(nome: string): string {
@@ -30,5 +32,6 @@ export function carregarConfig(): Config {
     databaseUrl: obrigatoria("DATABASE_URL"),
     cookieSeguro: process.env.COOKIE_SECURE === "true",
     escalaDoGateway: lerEscala(process.env.GATEWAY_DELAY_SCALE),
+    chaveDoParceiro: obrigatoria("PARTNER_API_KEY"),
   };
 }

@@ -14,7 +14,7 @@ async function main(): Promise<void> {
   console.log("seed aplicada");
 
   const gateway = criarGatewayPadrao(db, config.escalaDoGateway);
-  const app = await criarApp({ db, cookieSeguro: config.cookieSeguro, gateway });
+  const app = await criarApp({ db, cookieSeguro: config.cookieSeguro, gateway, chaveDoParceiro: config.chaveDoParceiro });
   gateway.iniciar();
   console.log(
     config.escalaDoGateway === 1

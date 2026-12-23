@@ -31,6 +31,9 @@ export interface OpcoesDoAmbiente {
 }
 
 /** Escala do atraso do gateway nos testes: GATEWAY_DELAY_SCALE dos gates (padrão 0,05). */
+/** Chave de parceiro nos testes: a mesma de demonstração do README. */
+export const CHAVE_DO_PARCEIRO = "catraca-parceiro-demo";
+
 const ESCALA_NOS_TESTES = Number(process.env.GATEWAY_DELAY_SCALE ?? 0.05);
 
 export async function criarAmbiente(opcoes: OpcoesDoAmbiente = {}): Promise<Ambiente> {
@@ -44,6 +47,7 @@ export async function criarAmbiente(opcoes: OpcoesDoAmbiente = {}): Promise<Ambi
   const app = await criarApp({
     db,
     gateway,
+    chaveDoParceiro: CHAVE_DO_PARCEIRO,
     ...(opcoes.extensoesDeEventos ? { extensoesDeEventos: opcoes.extensoesDeEventos } : {}),
   });
   if (opcoes.iniciarGateway ?? true) gateway.iniciar();

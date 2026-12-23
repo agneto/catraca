@@ -33,6 +33,11 @@ Criadas pela seed a cada subida (idempotente):
 | Organizador B | `organizador.b@catraca.dev` | `catraca-org-b` |
 | Participante | `participante@catraca.dev` | `catraca-participante` |
 
+**Chave de parceiro** (cabeçalho `X-Api-Key` da API de parceiros): `catraca-parceiro-demo`.
+
+É uma chave de demonstração, pública de propósito, para o avaliador. Para usar outra, suba com
+`PARTNER_API_KEY=<outra> ./scripts/up.sh`.
+
 ## Mapa dos artefatos
 
 | Artefato | Onde |

@@ -8,6 +8,8 @@ import { registrarRotasDeContas } from "./contas/rotas.js";
 import { registrarSessao } from "./contas/sessao.js";
 import { ExtensoesDeEventos } from "./eventos/extensoes.js";
 import { registrarRotasDeEventos } from "./eventos/rotas.js";
+import { registrarApiDeParceiros } from "./parceiros/rotas.js";
+import { registrarPortaria } from "./portaria/rotas.js";
 import type { Db } from "./shared/db.js";
 import { GatewaySimulado } from "./vendas/gateway.js";
 import { registrarRotasDeVendas } from "./vendas/rotas.js";
@@ -21,6 +23,8 @@ export interface Deps {
   agora?: () => Date;
   /** Gateway de pagamento (F03). Quem liga o laço de entrega é o server.ts ou o teste. */
   gateway?: GatewaySimulado;
+  /** Chave da API de parceiros (F04). */
+  chaveDoParceiro: string;
 }
 
 /** Gateway simulado no modo padrão do brief (escala 1). */
@@ -51,8 +55,15 @@ export async function criarApp(deps: Deps): Promise<FastifyInstance> {
   registrarRotasDeEventos(app, { db: deps.db, extensoes, ...(deps.agora ? { agora: deps.agora } : {}) });
 
   // F03: vitrine, compra, "Meus ingressos" e a regra de lotação (R03) no ponto P02.4.
+  const gateway = deps.gateway ?? criarGatewayPadrao(deps.db);
   registrarRegraDeLotacao(extensoes);
-  registrarRotasDeVendas(app, { db: deps.db, gateway: deps.gateway ?? criarGatewayPadrao(deps.db) });
+  registrarRotasDeVendas(app, { db: deps.db, gateway });
+
+  // F04 (wave 4): API de parceiros, autenticada por X-Api-Key.
+  registrarApiDeParceiros(app, { db: deps.db, gateway, chave: deps.chaveDoParceiro });
+
+  // F05 (wave 4): painel e check-in na página de gestão.
+  registrarPortaria(app, { db: deps.db, extensoes });
 
   return app;
 }
