@@ -52,9 +52,9 @@
       "nome": "Contas e acesso",
       "wave": 1,
       "dependeDe": [],
-      "status": "pending",
+      "status": "implemented",
       "pasta": "docs/F01-contas-e-acesso",
-      "branch": null,
+      "branch": "feat/F01-contas-e-acesso",
       "pr": null,
       "ultimaAvaliacao": null
     },
